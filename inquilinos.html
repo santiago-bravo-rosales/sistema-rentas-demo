@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="archivos/app-inquilinos.json">
+<link rel="apple-touch-icon" href="archivos/icono-180.png">
+<link rel="icon" type="image/png" href="archivos/icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Buenavista">
+<meta name="theme-color" content="#F6F2EA">
+<title>Portal de inquilinos · Edificio Buenavista 124</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="archivos/estilos.css?v=5">
+<link rel="stylesheet" href="archivos/admin.css?v=37">
+<!-- DEMO: portal de inquilinos. Datos inventados. -->
+</head>
+<body class="facil">
+
+<div class="acceso" id="acceso">
+  <form class="acceso-caja" id="formEntrar">
+    <img src="archivos/logo.svg" alt="">
+    <h1>Portal de inquilinos</h1>
+    <p>Edificio Buenavista 124</p>
+    <div class="campo"><label for="selEsp">Tu local u oficina</label><select id="selEsp" required></select></div>
+    <div class="campo"><label for="pinInq">PIN</label><input class="pin" id="pinInq" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+    <p class="error" id="pinError" hidden>PIN incorrecto</p>
+    <button class="btn btn-main" type="submit" style="width:100%">Entrar</button>
+    <p class="nota-demo">PIN del demo para todos: <b>0000</b> · <a href="index.html">Volver</a></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="demo-aviso">Demo con datos inventados · Lo que hagas aquí le llega a la <a href="admin.html" target="_blank" rel="noopener">administración</a></div>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="marca" href="#"><img src="archivos/logo.svg" alt=""><span><b id="marcaNegocio">Buenavista 124</b><small id="marcaEsp">Portal de inquilinos</small></span></a>
+      <nav class="tabs" role="tablist">
+        <button class="tab" data-tab="inicio" aria-selected="true">Inicio</button>
+        <button class="tab" data-tab="pagos" aria-selected="false">Mis pagos</button>
+        <button class="tab" data-tab="mensajes" aria-selected="false">Mensajes<span class="badge" id="bMsj" hidden></span></button>
+        <button class="tab" data-tab="avisos" aria-selected="false">Avisos<span class="badge" id="bAvisos" hidden></span></button>
+        <button class="tab" data-tab="reportes" aria-selected="false">Reportar falla</button>
+        <button class="tab" data-tab="contrato" aria-selected="false">Mi contrato</button>
+      </nav>
+      <button class="btn btn-borde btn-chico salir" type="button" id="salir">Salir</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="vista" data-vista="inicio">
+      <div class="portal-hero" id="hero"></div>
+      <div id="paqInicio"></div>
+      <div id="msjInicio"></div>
+      <div class="accesos">
+        <button class="acceso-btn" type="button" data-ir="pagos" data-abrir-aviso><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Ya pagué, avisar</button>
+        <button class="acceso-btn" type="button" data-ir="reportes"><svg class="ico" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Reportar una falla</button>
+        <button class="acceso-btn" type="button" data-ir="pagos"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Mis recibos</button>
+        <button class="acceso-btn" type="button" data-ir="mensajes"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 9h8M8 12h5"/></svg>Escribir a administración<span class="badge" id="bMsj2" hidden></span></button>
+      </div>
+      <h3 class="t">Avisos recientes</h3>
+      <div class="tarjetas" id="avisosInicio"></div>
+    </section>
+
+    <section class="vista" data-vista="pagos" hidden>
+      <div class="vista-head"><div><h2>Mis pagos</h2><p>Tu saldo, tus recibos y cómo pagar.</p></div></div>
+      <div class="dos">
+        <form class="caja" id="formYaPague" novalidate>
+          <h3>¿Ya pagaste? Avísanos</h3>
+          <p style="color:var(--ink-soft);margin-top:0">Administración revisa el pago y te genera tu recibo.</p>
+          <div id="yaPagueCampos"></div>
+          <p class="error" id="ypErr" hidden></p>
+        </form>
+        <div class="caja">
+          <h3>Cómo pagar</h3>
+          <div id="comoPagar"></div>
+          <button class="btn btn-borde" type="button" data-preguntar-renta style="margin-top:14px;width:100%">¿Dudas de tu renta? Escríbenos</button>
+        </div>
+      </div>
+      <h3 class="t">Historial</h3>
+      <div class="tabla-wrap"><table class="tabla" id="tablaMisPagos"></table></div>
+    </section>
+
+    <section class="vista" data-vista="mensajes" hidden>
+      <div class="vista-head"><div><h2>Mensajes</h2><p>Escríbele a administración. Te contestan aquí mismo.</p></div></div>
+      <div class="msj-layout">
+        <div class="caja chat-caja">
+          <h3 class="caja-t">Conversación con administración</h3>
+          <div class="chat" id="chatInq"></div>
+        </div>
+        <form class="caja nuevo-msj" id="formMsj" novalidate>
+          <h3 class="caja-t">Nuevo mensaje</h3>
+          <div id="respAviso"></div>
+          <p class="paso-lbl"><span>1</span>¿De qué se trata?</p>
+          <div class="temas-msj" id="sobreInq"></div>
+          <div id="msjDetalle"></div>
+          <p class="paso-lbl"><span>2</span>Escribe tu mensaje</p>
+          <div class="campo"><label class="sr" for="msjTxt">Tu mensaje</label><textarea id="msjTxt" placeholder="Escribe aquí tu mensaje"></textarea></div>
+          <p class="error" id="msjErr" hidden>Escribe tu mensaje.</p>
+          <button class="btn btn-main boton-final" type="submit">Enviar a administración</button>
+          <p class="msj-nota">Administración te contesta aquí mismo. Si es una emergencia, llama a recepción.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="vista" data-vista="avisos" hidden>
+      <div class="vista-head"><div><h2>Avisos del edificio</h2><p>Cortes de agua o luz, mantenimiento, fumigaciones y más.</p></div></div>
+      <div class="tarjetas" id="listaAvisos"></div>
+    </section>
+
+    <section class="vista" data-vista="reportes" hidden>
+      <div class="vista-head"><div><h2>Reportar una falla</h2><p>Fugas, focos, chapas, limpieza… Le llega directo a administración.</p></div></div>
+      <div class="dos">
+        <form class="caja" id="formReporte" novalidate>
+          <div class="campos">
+            <div class="campo ancho"><label for="rTit">¿Qué pasa?</label><input id="rTit" required placeholder="Ej. Gotea el lavabo"></div>
+            <div class="campo ancho"><label for="rDonde">¿Dónde?</label><select id="rDonde"></select></div>
+            <div class="campo ancho"><label for="rDet">Detalles (opcional)</label><textarea id="rDet" placeholder="Desde cuándo pasa, qué tan urgente es…"></textarea></div>
+          </div>
+          <p class="error" id="rErr" hidden>Cuéntanos qué pasa.</p>
+          <div class="dlg-acc"><button class="btn btn-main" type="submit">Enviar reporte</button></div>
+        </form>
+        <div><h3 style="font-size:19px;margin-bottom:10px">Mis reportes</h3><div class="tarjetas" id="misReportes"></div></div>
+      </div>
+    </section>
+
+    <section class="vista" data-vista="contrato" hidden>
+      <div class="vista-head"><div><h2>Mi contrato</h2><p id="contratoSub"></p></div></div>
+      <div class="caja"><div class="ficha" id="fichaContrato" style="margin:0"></div></div>
+      <div class="caja" style="margin-top:14px">
+        <h3>Administración</h3>
+        <p style="color:var(--ink-soft);margin-top:0">¿Dudas sobre tu contrato o tus pagos? Escríbenos.</p>
+        <div class="dlg-acc" style="justify-content:flex-start"><a class="btn btn-wa" id="waAdmin2" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-borde" href="tel:+525572612204">Llamar</a></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="archivos/datos.js?v=30"></script>
+<script src="archivos/comun.js?v=10"></script>
+<script src="archivos/inquilino.js?v=7"></script>
+</body>
+</html>
